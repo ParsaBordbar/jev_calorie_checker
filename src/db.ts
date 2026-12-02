@@ -1,8 +1,9 @@
 import { readFile } from "node:fs/promises";
 import { MongoClient } from "mongodb";
+import { config } from "./configs.js";
 import type { Food, Translation } from "./types.js";
 
-const DEFAULT_MONGO_URL = "mongodb://127.0.0.1:27017/persian-calories-food";
+const { foodsJson } = config;
 
 interface RawFood {
   _id?: unknown;
@@ -21,16 +22,13 @@ const toFood = (raw: RawFood, i: number): Food => ({
   category: raw.category,
 });
 
-
 export async function loadFoods(): Promise<Food[]> {
-  const jsonPath = process.env.FOODS_JSON;
-  if (jsonPath) {
-    const raw = JSON.parse(await readFile(jsonPath, "utf8")) as RawFood[];
+  if (foodsJson) {
+    const raw = JSON.parse(await readFile(foodsJson, "utf8")) as RawFood[];
     return raw.map(toFood);
   }
 
-  const url = process.env.MONGO_URL ?? DEFAULT_MONGO_URL;
-  const mongo = new MongoClient(url, { serverSelectionTimeoutMS: 3_000 });
+  const mongo = new MongoClient(config.mongoUrl, { serverSelectionTimeoutMS: 3_000 });
   try {
     await mongo.connect();
     const raw = await mongo.db().collection<RawFood>("foods").find({}).toArray();
