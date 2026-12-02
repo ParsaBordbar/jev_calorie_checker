@@ -1,0 +1,28 @@
+{
+  "name": "jev-calorie-checker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Persian food calorie checker: free-text meal → matched foods + kcal, powered by TypeSafe's Jev and the persianFoodCaloriesApi database",
+  "scripts": {
+    "dev": "tsx --env-file=.env src/index.ts",
+    "check": "tsx --env-file=.env src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc",
+    "start": "node --env-file=.env dist/index.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@typesafe-ai/sdk": "^0.6.0",
+    "mongodb": "^6.0.0",
+    "string-similarity": "^4.0.4"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/string-similarity": "^4.0.2",
+    "tsx": "^4.0.0",
+    "typescript": "^5.0.0"
+  }
+}
